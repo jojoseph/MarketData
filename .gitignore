@@ -1,0 +1,6 @@
+.env
+
+
+# SQLite database (created at runtime)
+db/*.db
+db/*.db-*
