@@ -1,0 +1,24 @@
+# Ignore everything except the two source trees
+*
+!backend
+!frontend
+
+# Secrets and local databases
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+
+# Dependencies, build output and caches
+**/node_modules
+**/.next
+**/out
+**/coverage
+**/*.tsbuildinfo
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+
+# Not needed at runtime
+backend/tests

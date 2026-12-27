@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+
+  --color-ground: #0d1117;
+  --color-panel: #121820;
+  --color-raised: #1b232e;
+  --color-line: #2a333f;
+  --color-control: #5a6777;
+  --color-ink: #e4e9ef;
+  --color-muted: #94a1b1;
+
+  --color-brand: #ecad0a;
+  --color-price: #209dd7;
+  --color-submit: #753991;
+  --color-submit-hover: #8a48a9;
+
+  --color-up: #27b88f;
+  --color-down: #f0666a;
+  --color-tile-up: #13704f;
+  --color-tile-down: #a8323a;
+  --color-tile-zero: #333e4c;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ground);
+  }
+  body {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-price);
+    outline-offset: 1px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+
+/* One typeface; its width axis carries hierarchy: wide for headline figures, narrow for dense tables. */
+@utility type-wide {
+  font-stretch: 116%;
+}
+@utility type-narrow {
+  font-stretch: 86%;
+}
+
+@utility field {
+  height: 2rem;
+  min-width: 0;
+  padding-inline: 0.625rem;
+  border: 1px solid var(--color-control);
+  border-radius: 3px;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  &::placeholder {
+    color: var(--color-muted);
+  }
+}
+
+@utility submit {
+  height: 2rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-submit);
+  border-radius: 3px;
+  background: var(--color-submit);
+  color: #fff;
+  font-weight: 600;
+  &:hover:not(:disabled) {
+    background: var(--color-submit-hover);
+  }
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+/* The highlight appears at once and fades when data-flash is removed. */
+.price {
+  border-radius: 2px;
+  transition: background-color 500ms ease-out;
+}
+.price[data-flash] {
+  transition: none;
+}
+.price[data-flash="up"] {
+  background-color: rgb(39 184 143 / 0.5);
+}
+.price[data-flash="down"] {
+  background-color: rgb(240 102 106 / 0.5);
+}
+
+/* Assistant replies are rendered from Markdown, so their elements are styled here. */
+.reply {
+  overflow-wrap: anywhere;
+  & > * + * {
+    margin-top: 0.5rem;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & a {
+    color: var(--color-price);
+    text-decoration: underline;
+  }
+  & :is(h1, h2, h3, h4, strong, th) {
+    font-weight: 650;
+  }
+  & table {
+    display: block;
+    overflow-x: auto;
+    font-stretch: 86%;
+  }
+  & :is(th, td) {
+    padding: 0.2rem 0.6rem 0.2rem 0;
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+  }
+  & pre {
+    overflow-x: auto;
+  }
+}
+
+/* Panels are separated by 1px gaps that show the line color behind them. */
+.workstation {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line);
+  grid-template-areas: "header" "chart" "watchlist" "positions" "heatmap" "value";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 420px auto 240px 240px 240px;
+}
+.chat-area {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 20;
+  width: min(360px, 100vw);
+  border-left: 1px solid var(--color-control);
+}
+@media (min-width: 900px) {
+  .workstation {
+    height: 100dvh;
+    min-height: 640px;
+    grid-template-areas: "header header header" "watchlist chart chart" "value positions heatmap";
+    grid-template-columns: 300px minmax(430px, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1.75fr) minmax(0, 1fr);
+  }
+  .chat-area {
+    top: 61px;
+  }
+}
+@media (min-width: 1200px) {
+  .workstation[data-chat="open"] {
+    grid-template-areas: "header header header header" "watchlist chart chart chat" "value positions heatmap chat";
+    grid-template-columns: 290px minmax(430px, 1.35fr) minmax(0, 1fr) 300px;
+  }
+  .chat-area {
+    position: static;
+    grid-area: chat;
+    width: auto;
+    border-left: 0;
+  }
+}
+@media (min-width: 1400px) {
+  .workstation[data-chat="open"] {
+    grid-template-columns: 324px minmax(430px, 1.35fr) minmax(0, 1fr) 330px;
+  }
+}
