@@ -1,0 +1,10 @@
+{
+  "config": {
+    // Prose is written one paragraph per line, so line length is not limited
+    "MD013": false,
+    // Agent and command prompts do not start with a heading
+    "MD041": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["**/node_modules/**", "**/.venv/**"]
+}
