@@ -1,0 +1,8 @@
+{
+  "name": "independent-reviewer",
+  "version": "1.0.0",
+  "description": "Runs an independent Codex review of changes since the last commit",
+  "author": {
+    "name": "jojoseph"
+  }
+}

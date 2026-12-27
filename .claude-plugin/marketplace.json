@@ -1,0 +1,14 @@
+{
+  "name": "marketdata-plugins",
+  "description": "Claude Code plugins for the Market Data project",
+  "owner": {
+    "name": "jojoseph"
+  },
+  "plugins": [
+    {
+      "name": "independent-reviewer",
+      "source": "./independent-reviewer",
+      "description": "Runs an independent Codex review of changes since the last commit"
+    }
+  ]
+}
