@@ -1,6 +1,30 @@
+# Secrets
 .env
-
+.env.*
+!.env.example
 
 # SQLite database (created at runtime)
-db/*.db
-db/*.db-*
+*.db
+*.db-*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Node and Next.js
+node_modules/
+.next/
+frontend/out/
+/static/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

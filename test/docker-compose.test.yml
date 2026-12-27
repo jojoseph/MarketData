@@ -1,0 +1,37 @@
+# docker compose -f test/docker-compose.test.yml up --build --exit-code-from playwright
+name: market-data-e2e
+
+services:
+  app:
+    build: ..
+    environment:
+      LLM_MOCK: "true"
+      OPENROUTER_API_KEY: ""
+    # Throwaway database: gone when the container stops
+    tmpfs:
+      - /app/db:mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  playwright:
+    # Must match the @playwright/test version in package.json
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    # Shares the app's network, so the browser uses http://localhost like a real user.
+    # (A hostname of "app" would also be forced to HTTPS by Chromium's HSTS preload list.)
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_healthy
+    init: true
+    ipc: host
+    working_dir: /e2e
+    environment:
+      CI: "true"
+      E2E_BASE_URL: http://localhost:8000
+    volumes:
+      - .:/e2e
+      - /e2e/node_modules
+    command: sh -c "npm ci && npx playwright test"

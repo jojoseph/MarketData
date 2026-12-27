@@ -1,0 +1,22 @@
+# Optional alternative to the start and stop scripts, with the same settings:
+#   docker compose up --build -d
+#   docker compose down
+# Use one or the other: both create a container named "finally".
+name: finally
+
+services:
+  app:
+    build: .
+    image: finally
+    container_name: finally
+    ports:
+      - "127.0.0.1:${FINALLY_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - finally-data:/app/db
+
+volumes:
+  finally-data:
+    name: finally-data

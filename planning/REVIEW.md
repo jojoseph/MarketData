@@ -1,21 +1,17 @@
 ﻿# Change Review
 
-Reviewed the working tree against `HEAD` (`ce02096`) on 2026-12-27. The only tracked working-tree change was this review file. Two untracked files are present: an empty `LICENSE` and an empty `.claude/setting.local.json`. No application code changes are present.
+Reviewed the working tree against `HEAD` (`6c87ed4`) on 2026-12-27, including tracked changes and untracked application, deployment, documentation, and test files.
 
 ## Findings
 
-### Low: `LICENSE` does not state a license
+### Low: Failed chart history requests are not retried while the stream stays connected
 
-The untracked `LICENSE` file is zero bytes, so it grants no rights or communicates any license terms.
+`loadHistory(ticker)` adds the ticker to `historyRequested` before making the request. If the request fails, the ticker stays in the set, so later price events skip another request. Its chart then has only live points until the SSE connection reconnects and `loadAllHistory()` clears the set. A transient API or network failure can leave history incomplete for the rest of a connected session.
 
-**Fix:** add the selected license text or remove the file until a license is chosen.
+**Location:** [frontend/src/lib/priceStore.ts](../frontend/src/lib/priceStore.ts#L96-L107)
 
-### Low: Local Claude settings file is empty and uses a different name
-
-The untracked `.claude/setting.local.json` file is zero bytes. The repository's existing settings file is `.claude/settings.json`; this singular filename is inconsistent and contains no settings in any case.
-
-**Fix:** remove it if accidental, or use the intended local settings filename and add the required settings.
+**Suggested fix:** Remove the ticker from `historyRequested` in the catch path, or schedule a bounded retry.
 
 ## Review notes
 
-No tests were run because the working-tree changes contain no application code.
+No tests were run as part of this review.
